@@ -10,6 +10,7 @@ This repository contains a reusable skill for Codex-style agents that need to an
 - Compare multiple Etsy listings side by side
 - Combine Etsy links with EHunt CSV exports, screenshots, or copied tool data
 - Export Etsy pages through OpenCLI and extract structured fields from the markdown output
+- Package the final report as Desktop Word documents in English and Simplified Chinese
 - Produce structured reports that separate:
   - `Observed`
   - `Tool-derived`
@@ -40,7 +41,8 @@ etsy-competitor-analysis/
 │   ├── opencli-workflow.md
 │   └── report-template.md
 └── scripts/
-    └── extract_opencli_etsy.py
+    ├── extract_opencli_etsy.py
+    └── save_bilingual_report.py
 ```
 
 ## Core Components
@@ -66,6 +68,10 @@ etsy-competitor-analysis/
 
 - `scripts/extract_opencli_etsy.py`
   - Extracts structured public fields from OpenCLI-exported Etsy markdown pages
+
+- `scripts/save_bilingual_report.py`
+  - Converts English and Chinese markdown drafts into Desktop `.docx` deliverables
+  - Avoids overwriting existing files by adding numeric suffixes
 
 ## Prerequisites
 
@@ -95,7 +101,19 @@ opencli web read --url 'https://www.etsy.com/listing/...' -f md --wait 5
 python3 scripts/extract_opencli_etsy.py web-articles/<slug>/<slug>.md --pretty
 ```
 
-3. Use the extracted data plus the metric schema and report template to produce the final competitor analysis.
+3. Use the extracted data plus the metric schema and report template to produce the final competitor analysis in English markdown.
+
+4. Translate the report into Simplified Chinese.
+
+5. Package both reports as Desktop Word files:
+
+```bash
+python3 scripts/save_bilingual_report.py \
+  --en-input /tmp/report-en.md \
+  --zh-input /tmp/report-zh.md \
+  --basename etsy-competitor-report-example \
+  --output-dir /Users/phn/Desktop
+```
 
 ## Example Extracted Fields
 

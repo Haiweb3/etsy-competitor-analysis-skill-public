@@ -65,9 +65,11 @@ Rules:
 6. Layer in EHunt data if provided.
 7. Compute only transparent derived metrics.
 8. Build a competitor table before writing narrative conclusions.
-9. Use the report shape in [report-template.md](references/report-template.md).
-10. Separate fact, estimate, and strategy.
-11. End with specific recommendations, not generic advice.
+9. Draft the English source report in Markdown using [report-template.md](references/report-template.md).
+10. Translate the full report into Simplified Chinese without collapsing sections or tables.
+11. Separate fact, estimate, and strategy.
+12. Save both reports to the Desktop as `.docx` files with `scripts/save_bilingual_report.py`.
+13. End with specific recommendations, not generic advice, and confirm the saved file paths.
 
 ## Priority Rules
 
@@ -86,6 +88,8 @@ If a field exists only in EHunt, mark it `Tool-derived`.
 
 Always produce:
 
+- An English source report
+- A full Simplified Chinese translation of the same report
 - A one-line research objective
 - A sample list with URLs or artifact names
 - A compact competitor table
@@ -96,8 +100,44 @@ Always produce:
 - A section for what not to copy blindly
 - A section for actionable recommendations
 - A short note on missing or unreliable fields
+- Two Desktop `.docx` deliverables unless the user explicitly requests another format or location
+- The final saved file paths
 
 Prefer tables for factual comparisons and prose for strategy.
+
+For the Chinese report:
+
+- Translate the narrative into Simplified Chinese.
+- Preserve section order, tables, URLs, prices, and evidence labels.
+- Keep evidence tags exactly as `Observed`, `Tool-derived`, `Derived`, `Inferred`, and `Unavailable`.
+
+For file delivery:
+
+- Default output directory: `/Users/phn/Desktop`
+- Default basename: `etsy-competitor-report-<topic-or-shop-slug>`
+- English file suffix: `-en.docx`
+- Chinese file suffix: `-zh-CN.docx`
+- Never overwrite an existing Desktop file. Use a numeric suffix when a filename already exists.
+
+## Document Packaging
+
+After the English and Chinese Markdown drafts are ready:
+
+1. Save the English draft to a temporary markdown file.
+2. Save the Chinese draft to a temporary markdown file.
+3. Run:
+
+```bash
+python3 scripts/save_bilingual_report.py \
+  --en-input /tmp/report-en.md \
+  --zh-input /tmp/report-zh.md \
+  --basename etsy-competitor-report-<topic-or-shop-slug> \
+  --output-dir /Users/phn/Desktop
+```
+
+4. Report the exact output paths back to the user.
+
+Use `--copy-markdown` only when the user also wants the editable Markdown files on the Desktop.
 
 ## OpenCLI Workflow
 

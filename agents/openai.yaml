@@ -1,4 +1,4 @@
 interface:
   display_name: "Etsy Competitor Analysis"
   short_description: "Evidence-backed Etsy competitor research."
-  default_prompt: "Analyze Etsy shops, listings, or keywords and produce a structured competitor report with observed, tool-derived, derived, and inferred findings."
+  default_prompt: "Analyze Etsy shops, listings, or keywords, produce a structured competitor report, translate it into Simplified Chinese, and save both Word documents to the Desktop."

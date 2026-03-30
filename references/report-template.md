@@ -2,6 +2,13 @@
 
 Use this shape for the final output. Compress sections when the sample is small.
 
+Before packaging:
+
+- Write the English report first.
+- Create a full Simplified Chinese translation, not a summary.
+- Keep section order, tables, URLs, prices, and evidence labels aligned between both versions.
+- Save both deliverables to Desktop `.docx` files with `scripts/save_bilingual_report.py`.
+
 ## 1. Research Objective
 
 - Goal
